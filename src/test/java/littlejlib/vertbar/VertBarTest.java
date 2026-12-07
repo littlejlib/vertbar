@@ -155,4 +155,17 @@ class VertBarTest {
             }
         });
     }
+
+    @Test
+    void onAMacTheGreenButtonZoomsInsteadOfGoingFullScreen() throws Exception {
+        fx(() -> {
+            var bar = shown(236, true);
+            var green = (Button) bar.lookup("#vertbar-maximise");
+            var stage = (Stage) bar.getScene().getWindow();
+            assertNull(HeaderBar.getButtonType(green));
+            green.fire();
+            assertTrue(stage.isMaximized());
+            assertFalse(stage.isFullScreen());
+        });
+    }
 }

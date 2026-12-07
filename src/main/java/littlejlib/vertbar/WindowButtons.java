@@ -34,6 +34,11 @@ final class WindowButtons extends HBox {
                 button("close", mac ? MAC_CLOSE : CLOSE, HeaderButtonType.CLOSE));
         setMaxSize(USE_PREF_SIZE, USE_PREF_SIZE);
         var glyph = (SVGPath) maximise.getGraphic();
+        // a mac takes a MAXIMIZE header button to full screen and hides all three there, so the mac one zooms itself
+        if (mac) {
+            HeaderBar.setButtonType(maximise, null);
+            maximise.setOnAction(e -> stage.setMaximized(!stage.isMaximized()));
+        }
         if (!mac) stage.maximizedProperty().subscribe(max -> glyph.setContent(max ? RESTORE : MAXIMISE));
     }
 
