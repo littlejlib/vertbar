@@ -1,0 +1,21 @@
+# Runs the tests and a driven demo on a real Apple-silicon Mac. Manual only.
+name: Mac
+on: workflow_dispatch
+jobs:
+  mac:
+    runs-on: macos-14
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '25' }
+      - name: Build and test
+        run: mvn -B -q install dependency:build-classpath -Dmdep.outputFile=target/cp.txt
+      - name: Driven demo with screenshots
+        run: |
+          mkdir -p ci-out
+          FX=$(tr ':' '\n' < target/cp.txt | grep openjfx | paste -sd: -)
+          java --enable-native-access=ALL-UNNAMED --module-path "$FX" --add-modules javafx.controls -Djavafx.enablePreview=true -Djavafx.suppressPreviewWarning=true -cp target/classes:target/test-classes littlejlib.vertbar.MacTrial ci-out 2>&1 | tee ci-out/results.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: mac-results, path: ci-out/, retention-days: 7 }

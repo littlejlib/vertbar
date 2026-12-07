@@ -1,0 +1,23 @@
+/* An app restyles the bar by setting -vertbar-fg (dark strips are assumed) in its own stylesheet. */
+.vertbar { -vertbar-fg: #e6e8eb; }
+.vertbar-heading { -fx-alignment: center-left; -fx-padding: 0 0 0 8; }
+.vertbar-title { -fx-text-fill: -vertbar-fg; -fx-font-size: 14px; -fx-font-weight: bold; }
+.vertbar:inactive .vertbar-title, .vertbar:inactive .window-buttons { -fx-opacity: 0.45; }
+
+.window-button {
+    -fx-background-color: transparent; -fx-background-radius: 0; -fx-padding: 0; -fx-alignment: center;
+    -fx-min-width: 32px; -fx-pref-width: 32px; -fx-min-height: 30px; -fx-pref-height: 30px;
+}
+.window-button SVGPath { -fx-stroke: -vertbar-fg; -fx-fill: transparent; -fx-stroke-width: 1; }
+.window-button:hover { -fx-background-color: rgba(128,128,128,0.28); }
+.window-button.close:hover { -fx-background-color: #c42b1c; }
+.window-button.close:hover SVGPath { -fx-stroke: white; }
+
+/* mac: the same buttons in the same places, each painted as a 12px light */
+.window-buttons.mac .window-button { -fx-background-insets: 9 10 9 10; -fx-background-radius: 6; }
+.window-buttons.mac .minimise, .window-buttons.mac .minimise:hover { -fx-background-color: #febc2e; }
+.window-buttons.mac .maximise, .window-buttons.mac .maximise:hover { -fx-background-color: #28c840; }
+.window-buttons.mac .close, .window-buttons.mac .close:hover { -fx-background-color: #ff5f57; }
+.window-buttons.mac .window-button SVGPath, .window-buttons.mac .close:hover SVGPath { -fx-stroke: rgba(0,0,0,0.6); -fx-stroke-width: 1.2; visibility: hidden; }
+.window-buttons.mac:hover .window-button SVGPath { visibility: visible; }
+.vertbar:inactive .window-buttons.mac .window-button { -fx-background-color: #6b6b6b; }
